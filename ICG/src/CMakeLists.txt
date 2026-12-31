@@ -27,8 +27,10 @@ endif ()
 if (USE_REALSENSE)
     list(APPEND LIBRARIES ${realsense2_LIBRARY})
 endif ()
-if(UNIX)
+if(UNIX AND NOT APPLE)
     list(APPEND LIBRARIES pthread stdc++fs)
+elseif(APPLE)
+    list(APPEND LIBRARIES pthread)
 endif()
 
 # Define target

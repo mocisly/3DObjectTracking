@@ -82,8 +82,10 @@ endif ()
 # Define libraries
 # =============================================================================
 set(LIBRARIES Eigen3::Eigen OpenGL::GL GLEW::GLEW glfw ${OpenCV_LIBRARIES} OpenMP::OpenMP_CXX)
-if (UNIX)
+if (UNIX AND NOT APPLE)
     list(APPEND LIBRARIES pthread stdc++fs)
+elseif (APPLE)
+    list(APPEND LIBRARIES pthread)
 endif ()
 if (USE_AZURE_KINECT)
     list(APPEND LIBRARIES k4a::k4a)

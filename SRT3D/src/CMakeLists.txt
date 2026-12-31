@@ -14,8 +14,10 @@ set(LIBRARIES Eigen3::Eigen OpenGL::GL GLEW::GLEW glfw ${OpenCV_LIBRARIES})
 if(USE_AZURE_KINECT)
     list(APPEND LIBRARIES k4a::k4a)
 endif()
-if(UNIX)
+if(UNIX AND NOT APPLE)
     list(APPEND LIBRARIES pthread stdc++fs)
+elseif(APPLE)
+    list(APPEND LIBRARIES pthread)
 endif()
 
 # Define target
